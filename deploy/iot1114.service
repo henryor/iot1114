@@ -1,0 +1,19 @@
+
+# deploy/iot1114.service — systemd unit para Flask + Gunicorn (eventlet)
+[Unit]
+Description=iot1114 Flask realtime dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/iot1114
+Environment="PATH=/opt/iot1114/.venv/bin"
+Environment="FLASK_DEBUG=false"
+ExecStart=/opt/iot1114/.venv/bin/gunicorn -k eventlet -w 1 -b 127.0.0.1:5000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

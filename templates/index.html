@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <section class="cards">
+    <div class="card">
+      <h3>Lectura actual</h3>
+      <div id="current-reading">--</div>
+      <div class="subtle" id="current-meta"></div>
+    </div>
+    <div class="card">
+      <h3>Gráfica en tiempo real</h3>
+      <canvas id="realtimeChart" height="140"></canvas>
+    </div>
+    <div class="card">
+      <h3>Último mensaje (JSON)</h3>
+      <pre id="last-json">{}</pre>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

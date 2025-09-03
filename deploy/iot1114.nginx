@@ -1,0 +1,26 @@
+
+# deploy/iot1114.nginx — Nginx reverse proxy con WebSocket para Socket.IO
+server {
+  listen 80;
+  server_name ___SERVER_NAME___;
+
+  # Si tienes Let's Encrypt, pon el bloque 443 y redirige aquí.
+  # return 301 https://$host$request_uri;
+
+  location /socket.io/ {
+    proxy_pass http://127.0.0.1:___PORT___/socket.io/;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_read_timeout 60s;
+  }
+
+  location / {
+    proxy_pass http://127.0.0.1:___PORT___/;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
